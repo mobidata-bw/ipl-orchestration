@@ -9,6 +9,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - OCPDB: add datex2_ewe
 - Lamassu: add `dott_friedrichshafen`, `dott_karlsruhe`, `dott_ludwigsburg` feeds
 
+### GTFS import changes
+
+- ⚠️ upgrade `gtfs_importer` to [`postgis-gtfs-importer#v8`](https://github.com/mobidata-bw/postgis-gtfs-importer) to [v8](https://github.com/mobidata-bw/postgis-gtfs-importer/tree/v8), which switches [from a one-database-per-import-based import to a schema-based import](https://github.com/mobidata-bw/postgis-gtfs-importer/pull/41). Migrate as follows:
+  1. *Before upgrading to the new `ipl-orchestration` release*,
+    - stop all GTFS-related Compose services using `make docker-down SERVICE='gtfs-db gtfs-importer gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`;
+    - delete `gtfs-db`'s data by running `rm -rf var/gtfs/gtfs-db`.
+  2. Upgrade to the new `ipl-orchestration` release.
+  3. Start the (renamed) services again using `make docker-up-detached SERVICE='gtfs-db gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`.
+  4. Run a GTFS import, either via `make import-new-gtfs` or by materializing the `gtfs` Dagster asset.
+
 ## 2026-11-26
 
 - `pgbouncer`: revert upgrade to [`ghcr.io/mobidata-bw/pgbouncer:2026-11-24T13.25.33_5c8a6a0`](https://github.com/mobidata-bw/bitnami-pgbouncer-image/tree/cc990d4186258226c41cf1cf6b75fd37873f9e3e) – The upgrade broke `pgbouncer`'s config reload mechanism because [the `SUSPEND` command is now removed](https://github.com/mobidata-bw/ipl-orchestration/pull/649#pullrequestreview-6060644857).
