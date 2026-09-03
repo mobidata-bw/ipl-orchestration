@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### GTFS import changes
+
+- ⚠️ upgrade `gtfs_importer` to [`postgis-gtfs-importer#v8`](https://github.com/mobidata-bw/postgis-gtfs-importer) to [v8](https://github.com/mobidata-bw/postgis-gtfs-importer/tree/v8), which switches [from a one-database-per-import-based import to a schema-based import](https://github.com/mobidata-bw/postgis-gtfs-importer/pull/41). Migrate as follows:
+  1. *Before upgrading to the new `ipl-orchestration` release*,
+    - stop all GTFS-related Compose services using `make docker-down SERVICE='gtfs-db gtfs-importer gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`;
+    - delete `gtfs-db`'s data by running `rm -rf var/gtfs/gtfs-db` (note that you might need administrative permissions because if it's owned by `root`).
+  2. Upgrade to the new `ipl-orchestration` release.
+  3. Run a GTFS import via `make import-new-gtfs`.
+  4. Start the (renamed) services again using `make docker-up-detached SERVICE='gtfs-db gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`.
+
 ## 2026-12-16
 
 - [OCPDB 2.18.1](https://github.com/binary-butterfly/ocpdb/blob/ece297ad83835417be3fbc387b5366e23873fd4c/CHANGELOG.md#2181)
