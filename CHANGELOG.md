@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - ⚠️ Lamassu: remove `regiorad_stuttgart` feed
 - ⚠️ move `bin/goaccess` to `bin/access-logs/goaccess` – This is only a breaking change if you mount your own scripts to this directory.
+- ⚠️ rename Docker Compose profile `import-logs` to `import-access-logs` – This is only a breaking change if you use scripts that rely on this profile.
 
 ## 2026-12-01
 
