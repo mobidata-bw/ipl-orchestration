@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lamassu:
   - add `tws_ecarsharing` feed
   - ⚠️ remove `stella` feed
+- OCPDB: set gunicorn keep-alive to 120s (above Traefik's 90s backend idle timeout) to prevent sporadic HTTP 502 at DATEX II realtime pushes
 
 ## 2026-12-08
 
