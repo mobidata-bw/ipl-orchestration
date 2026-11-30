@@ -2,7 +2,7 @@
 
 **The [*MobiData BW*](https://mobidata-bw.de) *Integrationsplattform* (IPL) is an API platform aggregating various kinds of mobility data for [Baden-Württemberg](https://en.wikipedia.org/wiki/Baden-Württemberg).**
 
-- By converting and harmonizing several underlying data sources, and then integrating them with each other, it spares consumers having to spent time on each city or region, allowing them to focus on their project.
+- By converting and harmonizing several underlying data sources, and then integrating them with each other, it spares consumers having to spend time on each city or region, allowing them to focus on their project.
 - By providing individual APIs specifically tailored towards certain forms of mobility (e.g. sharing vehicles), it allows consumers to query & filter the data more easily.
 
 Using [Docker Compose](https://docs.docker.com/compose/), this repo ties together and configures ("orchestrates") all of IPL's components, hence the name `ipl-orchestration`.
@@ -43,6 +43,8 @@ apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-co
 
 In addition, you need the following tools:
 - [`make`](https://en.wikipedia.org/wiki/Make_(software))
+- `ssh-keygen` (part of [OpenSSH](https://www.openssh.com)), used by `make init` (and therefore `make docker-up`) to generate the SFTP server's host keys
+- optionally [`jq`](https://jqlang.org) (for `make docker-container-ip`) and [`rsync`](https://rsync.samba.org) (for `make prepare-geoserver-workspace-for-commit`)
 
 ### Git Repository
 
@@ -71,12 +73,12 @@ cp .env.local.example .env.local
 ```
 
 - You should configure (properly generated) random passwords for all components that need one (e.g. the PostgreSQL DBs) instead of using the default ones!
-- You must enter valid credentials to various third-party APIs (e.g. `$LAMASSU_TIER_USER`) for the respective services to work.
+- You must enter valid credentials to various third-party APIs (e.g. `$LAMASSU_LIME_BEARER_TOKEN`) for the respective services to work.
 - You may want to adapt variables like `$*_BASE_URL` to your setup.
 
 ### Pull Docker Images
 
-Make sure you have access to the [Docker images hosted in the `mobidata-bw` orginization's GitHub Container Registry (a.k.a. `ghcr.io`)](https://github.com/orgs/mobidata-bw/packages) by pulling them.
+Make sure you have access to the [Docker images hosted in the `mobidata-bw` organization's GitHub Container Registry (a.k.a. `ghcr.io`)](https://github.com/orgs/mobidata-bw/packages) by pulling them.
 
 > [!NOTE]
 >
@@ -87,6 +89,8 @@ docker compose --env-file .env --env-file .env.local pull
 # or use a convenient shortcut for the command above:
 make docker-pull
 ```
+
+`make docker-pull` additionally pulls the images of services that are only started on demand (Compose profiles `import-new-gtfs` and `import-logs`, i.e. `gtfs-importer` and `goaccess`).
 
 ### Done
 
@@ -127,7 +131,7 @@ make docker-up SERVICE="lamassu redis"
 >
 > It often makes sense to start all services of one "domain" together because often they rely on each other. For example, if you want to work with the ParkAPI API (`park-api-flask`), we recommend starting all ParkAPI services (`park-api-flask`, `park-api-worker`, etc.).
 
-If you want to run all services in a detached mode (a.k.a. as daemons), use the `--detatch`/`-d` option. This way, you can close you shell session, and they will keep running.
+If you want to run all services in a detached mode (a.k.a. as daemons), use the `--detach`/`-d` option. This way, you can close your shell session, and they will keep running.
 
 ```bash
 docker compose --env-file .env --env-file .env.local up --detach
@@ -138,7 +142,7 @@ make docker-up-detached
 Of course, you can also run *individual* services in detached mode:
 
 ```bash
-docker compose --env-file .env --enf-file .env.local up --detach redis
+docker compose --env-file .env --env-file .env.local up --detach redis
 # or use the shortcut:
 make docker-up-detached SERVICE="redis"
 ```
@@ -161,11 +165,11 @@ docker compose --env-file .env --env-file .env.local pull redis
 make docker-pull SERVICE="redis"
 ```
 
-To re-run all services with these newly pulled images, use `docker compose down` & `docker compose up` (optionally with `--detached`). Again, if you don’t explicitly specify services, it will restart *all*:
+To re-run all services with these newly pulled images, use `docker compose down` & `docker compose up` (optionally with `--detach`). Again, if you don’t explicitly specify services, it will restart *all*:
 
 ```bash
 docker compose --env-file .env --env-file .env.local down
-docker compose --env-file .env --env-file .env.local up --detached
+docker compose --env-file .env --env-file .env.local up --detach
 # or use the shortcuts:
 make docker-down
 make docker-up-detached
@@ -182,11 +186,11 @@ make docker-up-detached
 
 Most important and/or opinionated (read: MobiData-BW-specific) configuration parameters are abstracted into [Compose variables](https://docs.docker.com/compose/environment-variables/) which are defined in `.env` and `.env.local`.
 
-The subdirectories mimic the a [typical Unix filesystem structure](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard):
+The subdirectories mimic a [typical Unix filesystem structure](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard):
 
 - `etc` contains config files with whatever configuration is *not* passed into services as environment variables. These config files are mounted into the respective containers.
 - `bin` contains some helper commands used to manage the running system, e.g. for reloading the configuration of a service. Most of them are mounted into the respective containers.
-- `var` mostly contains data that services create during runtime: downloaded/stored data, various logs files, lockfiles, etc. Most of `var` is Git-ignored; A notable exception is `var/www`, which contains static datasets served by the `caddy` service (see below).
+- `var` mostly contains data that services create during runtime: downloaded/stored data, various logs files, lockfiles, etc. `var` is Git-ignored; Static datasets served by the `caddy` service (see below) are stored in `var/www/datasets`.
 
 ### Port Usage and public HTTP paths
 
@@ -208,39 +212,42 @@ The following table lists all IPL components and their respective Docker Compose
 | [GeoServer](https://geoserver.org)                                                  | `geoserver`          | ✔︎                    | 8600      | `/geoserver`       | serves geospatial data sources via WMS, WFS, WMTS, etc. |
 | [OCPDB](https://github.com/binary-butterfly/ocpdb): API                             | `ocpdb-flask`        | ✔︎                    | 7000      | `/ocpdb`           | aggregates charge point data sources |
 | OCPDB: background worker                                                            | `ocpdb-worker`       | ✔︎                    | *-*       | *-*                | fetches & imports 3rd-party data |
-| OCPDB: initialization script                                                        | `ocpdb-init`         |                      | *-*       | *n/a*              | runs once on startup |
+| OCPDB: heartbeat                                                                    | `ocpdb-heartbeat`    | ✔︎                    | *-*       | *-*                | schedules periodic background tasks |
+| OCPDB: database initialization script                                               | `ocpdb-init-db`      |                      | *-*       | *n/a*              | runs once on startup |
+| OCPDB: importer initialization script                                               | `ocpdb-init-importer` |                     | *-*       | *n/a*              | runs once on startup |
 | OCPDB: database ([PostgreSQL](https://www.postgresql.org))                          | `ocpdb-db`           | ✔︎                    | *-*       | *n/a*              |
 | OCPDB: Regionalschlüssel importer                                                  | `ocpdb-regionalschluessel-importer` |       | *-*       | *n/a*              | runs once on startup; imports administrative region boundaries (VG25 GeoPackage) into the OCPDB database for [Regionalschlüssel](https://de.wikipedia.org/wiki/Amtlicher_Gemeindeschl%C3%BCssel#Regionalschl%C3%BCssel) assignment |
 | [ParkApi](https://github.com/ParkenDD/park-api-v3): API                             | `park-api-flask`     | ✔︎                    | 7500      | `/park-api`        | aggregates parking lot data sources |
 | ParkAPI: background worker                                                          | `park-api-worker`    | ✔︎                    | *-*       | *-*                | fetches & imports 3rd-party data |
 | ParkAPI: database initialization script                                             | `park-api-init-db`   |                      | *-*       | *n/a*              | runs once on startup |
-| ParkAPI: converter initialization script                                            | `park-api-init-converter`                   | *-*       | *n/a*              | runs once on startup |
+| ParkAPI: converter initialization script                                            | `park-api-init-converter` |              | *-*       | *n/a*              | runs once on startup |
 | ParkAPI: database ([PostgreSQL](https://www.postgresql.org))                        | `park-api-db`        | ✔︎                    | *-*       | *n/a*              |
 | ParkAPI: heartbeat                                                                  | `park-api-heartbeat` | ✔︎                    | *-*       | *-*                | |
 | ParkAPI: Regionalschlüssel importer                                                | `park-api-regionalschluessel-importer` |    | *-*       | *n/a*              | runs once on startup; imports administrative region boundaries (VG25 GeoPackage) into the ParkAPI database for Regionalschlüssel assignment |
-| GBFS: [Lamassu](https://github.com/entur/lamassu)                                   | `lamassu`            | ✔︎                    | 8500      | `/sharing/gbfs`http://10.70.172.11:3000/assets    | aggregates (public) [GBFS](https://gbfs.org) vehicle sharing data sources |
+| GBFS: [Lamassu](https://github.com/entur/lamassu)                                   | `lamassu`            | ✔︎                    | 8500      | `/sharing`         | aggregates (public) [GBFS](https://gbfs.org) vehicle sharing data sources |
 | GBFS: Lamassu (admin UI)                                                            | `lamassu`            | ✔︎                    | 9002      | *-*                | allows inspecting Lamassu's operating state |
 | GBFS: Lamassu database ([Redis](https://redis.io))                                  | `redis`              | ✔︎                    | *-*       | *n/a*              |
 | GBFS: [x2gbfs](https://github.com/mobidata-bw/x2gbfs)                               | `x2gbfs`             | ✔︎                    | *-*       | *-*                | generates [GBFS](https://gbfs.org) feeds from proprietary ride-sharing APIs |
-| GBFS: database ([PostgreSQL](https://www.postgresql.org))                           | `ipl-db`             | ✔︎                    | 5432      | *n/a*              | stores fetched GBFS data, served by `geoserver` |
+| GBFS: database ([PostgreSQL](https://www.postgresql.org))                           | `ipl-db`             | ✔︎                    | *-*       | *n/a*              | stores fetched GBFS data, served by `geoserver` |
 | [Dagster](https://docs.dagster.io/getting-started): task runner                     | `dagster-pipeline`   | ✔︎                    | *-*       | *-*                | runs (custom Python) tasks (e.g. GTFS import, webcam images download) & collects their logs |
 | Dagster: task scheduler                                                             | `dagster-daemon`     | ✔︎                    | *-*       | *-*                | orchestrates [DAGs](https://en.wikipedia.org/wiki/Directed_acyclic_graph) of tasks |
 | Dagster: UI                                                                         | `dagster-dagit`      | ✔︎                    | 3000      | *-*                | shows logs & results of the scripts |
 | Dagster: database ([PostgreSQL](https://www.postgresql.org))                        | `dagster-postgresql` | ✔︎                    | *-*       | *n/a*              |
 | [IPL Proxy](https://github.com/mobidata-bw/ipl-proxy)                               | `transformer-proxy`  | ✔︎                    | 8400      | *-*                | on-the-fly patching of HTTP resources from 3rd parties; used by OCPDB, x2gbfs, etc. |
-| RadVIS: database ([PostgreSQL](https://www.postgresql.org))                         | `ipl-db`             | ✔︎                    | 5432      | *n/a*              | stores RadVIS data, served by `geoserver` |
+| RadVIS: database ([PostgreSQL](https://www.postgresql.org))                         | `ipl-db`             | ✔︎                    | *-*       | *n/a*              | stores RadVIS data, served by `geoserver` |
 | GTFS: API ([PostgREST](https://postgrest.org/))                                     | `gtfs-api`           | ✔︎                    | 4000      | `/gtfs`            | serves [GTFS](https://gtfs.org/schedule/) data in `gtfs-db` as an API |
 | GTFS: documentation ([Stoplight Elements](https://github.com/stoplightio/elements)) | `gtfs-api-docs`      | ✔︎                    | 4001      | `/docs/gtfs`       | UI documenting the GTFS API |
 | GTFS: importer ([`postgis-gtfs-importer`](https://github.com/mobidata-bw/postgis-gtfs-importer)) | `gtfs-importer` |              | *-*       | *-*                | downloads, cleans & imports GTFS into the database; started by a Dagster task |
 | GTFS: database ([PostgreSQL](https://www.postgresql.org))                           | `gtfs-db`            | ✔︎                    | *-*       | *n/a*              | stores imported GTFS data, served by `gtfs-api` and `geoserver` |
-| database proxy ([pgbouncer](https://www.pgbouncer.org))                             | `pgbouncer`          | ✔︎                    | 6432      | *n/a*              | proxies services' connections to databases (`dagster-postgresql`, `gtfs-db`, etc.) |
+| database proxy ([pgbouncer](https://www.pgbouncer.org))                             | `pgbouncer`          | ✔︎                    | *-*       | *n/a*              | proxies services' connections to databases (`dagster-postgresql`, `gtfs-db`, etc.) |
 | task/message queue ([RabbitMQ](https://www.rabbitmq.com))                           | `rabbitmq`           | ✔︎                    | *-*       | *-*                |
+| web server ([Caddy](https://caddyserver.com)): index page                           | `caddy`              | ✔︎                    | 6999      | `/`                | serves the IPL landing page (`etc/index-page`) |
 | web server ([Caddy](https://caddyserver.com)): static data                          | `caddy`              | ✔︎                    | 6999      | `/datasets`        | serves static datasets |
-| web server ([Caddy](https://caddyserver.com)): webcam images                        | `caddy`              | ✔︎                    | 6999      | `/webcams`         | webcam images pulled by `dagster-pipeline` |
+| web server ([Caddy](https://caddyserver.com)): webcam images                        | `caddy`              | ✔︎                    | 6999      | `/webcam`          | webcam images pulled by `dagster-pipeline` |
 | web server ([Caddy](https://caddyserver.com)): OCPDB images                         | `caddy`              | ✔︎                    | 6999      | `/ocpdb/images`    | serves OCPDB images |
 | web server ([Caddy](https://caddyserver.com)): private GBFS feeds                   | `caddy`              | ✔︎                    | 6999      | `/gbfs`            | serves private GBFS feeds generated by `x2gbfs` |
 | web server ([Caddy](https://caddyserver.com)): meta files                           | `caddy`              | ✔︎                    | 6999      | `/.well-known`, `/robots.txt`, `/favicon.ico` | serves miscellaneous files (not datasets) |
-| web server ([Caddy](https://caddyserver.com)): requests statistics                  | `caddy`              | ✔︎                    | 6998      | *-*                | serves reports generated by `goaccess` |
+| web server ([Caddy](https://caddyserver.com)): requests statistics                  | `caddy`              | ✔︎                    | 8082      | *-*                | serves reports generated by `goaccess` |
 | SFTP server                                                                         | `sftp`               | ✔︎                    | 10022     | *-*                | lets the police upload traffic incidents |
 | computation of request statistics ([GoAccess](https://goaccess.io))                 | `goaccess`           |                      | *-*       | *-*                | generates reports from the Traefik (`ingress`) requests log; started manually/externally |
 
