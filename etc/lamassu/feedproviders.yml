@@ -259,13 +259,13 @@ lamassu:
 #      # Note: doot feeds are accessed via proxy, using http instead of https
 #      url: "http://gbfs.api.ridedott.com/public/v2/ellwangen/gbfs.json"
 #      language: en
-#    - systemId: dott_friedrichshafen
-#      operatorId: DOT:Operator:dott
-#      operatorName: Dott
-#      codespace: DOB
-#      # Note: doot feeds are accessed via proxy, using http instead of https
-#      url: "http://gbfs.api.ridedott.com/public/v2/friedrichshafen/gbfs.json"
-#      language: en
+    - systemId: dott_friedrichshafen
+      operatorId: DOT:Operator:dott
+      operatorName: Dott
+      codespace: DOB
+      # Note: doot feeds are accessed via proxy, using http instead of https
+      url: "http://gbfs.api.ridedott.com/public/v2/friedrichshafen/gbfs.json"
+      language: en
     - systemId: dott_heidelberg
       operatorId: DOT:Operator:dott
       operatorName: Dott
@@ -280,13 +280,13 @@ lamassu:
       # Note: doot feeds are accessed via proxy, using http instead of https
       url: "http://gbfs.api.ridedott.com/public/v2/heilbronn/gbfs.json"
       language: en
-#    - systemId: dott_karlsruhe
-#      operatorId: DOT:Operator:dott
-#      operatorName: Dott
-#      codespace: DOD
-#      # Note: doot feeds are accessed via proxy, using http instead of https
-#      url: "http://gbfs.api.ridedott.com/public/v2/karlsruhe/gbfs.json"
-#      language: en
+    - systemId: dott_karlsruhe
+      operatorId: DOT:Operator:dott
+      operatorName: Dott
+      codespace: DOD
+      # Note: doot feeds are accessed via proxy, using http instead of https
+      url: "http://gbfs.api.ridedott.com/public/v2/karlsruhe/gbfs.json"
+      language: en
 #    - systemId: dott_lindau
 #      operatorId: DOT:Operator:dott
 #      operatorName: Dott
@@ -294,13 +294,13 @@ lamassu:
 #      # Note: doot feeds are accessed via proxy, using http instead of https
 #      url: "http://gbfs.api.ridedott.com/public/v2/lindau/gbfs.json"
 #      language: en
-#    - systemId: dott_ludwigsburg
-#      operatorId: DOT:Operator:dott
-#      operatorName: Dott
-#      codespace: DOF
-#      # Note: doot feeds are accessed via proxy, using http instead of https
-#      url: "http://gbfs.api.ridedott.com/public/v2/ludwigsburg/gbfs.json"
-#      language: en
+    - systemId: dott_ludwigsburg
+      operatorId: DOT:Operator:dott
+      operatorName: Dott
+      codespace: DOF
+      # Note: doot feeds are accessed via proxy, using http instead of https
+      url: "http://gbfs.api.ridedott.com/public/v2/ludwigsburg/gbfs.json"
+      language: en
 #    - systemId: dott_mannheim
 #      operatorId: DOT:Operator:dott
 #      operatorName: Dott
