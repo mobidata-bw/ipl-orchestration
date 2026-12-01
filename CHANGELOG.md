@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-01
+
 - [OCPDB 2.17.1](https://github.com/binary-butterfly/ocpdb/blob/c34c8ee904c6c8b222508fa088d138a440a13551/CHANGELOG.md#2171)
   - map Datex2 station level prices
   - fix EVSE ID mapping and EVSE schema, improve source status
@@ -13,7 +15,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Lamassu: add `dott_friedrichshafen`, `dott_karlsruhe`, `dott_ludwigsburg` feeds
 - `gtfs-api-docs`: upgrade to [`skriptfabrik/elements-cli:0.5.35`](https://github.com/skriptfabrik/elements-cli/releases/tag/0.5.35)
 - GeoServer: [bump to 2.28.6](https://geoserver.org/announcements/vulnerability/2026/10/19/geoserver-2-28-6-released.html)
-
 
 ## 2026-11-26
 
