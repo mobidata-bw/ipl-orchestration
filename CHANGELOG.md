@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- ⚠️ Lamassu: remove `regiorad_stuttgart` feed
+
 ## 2026-12-01
 
 - [OCPDB 2.17.1](https://github.com/binary-butterfly/ocpdb/blob/c34c8ee904c6c8b222508fa088d138a440a13551/CHANGELOG.md#2171)
