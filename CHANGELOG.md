@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ⚠️ rename Docker Compose profile `import-logs` to `import-access-logs` – This is only a breaking change if you use scripts that rely on this profile.
 - ⚠️ rename Docker Compose task `goaccess` to `import-access-logs-into-goaccess` – This is only a breaking change if you run this task by its name.
 - add new (opt-in) Docker Compose task `import-access-logs-into-parquet` that imports each `ingress`/Traefik access log file into a corresponding `var/log/traefik/access-$date.log.parquet` for further analysis
+- ⚠️ [ipl dagster pipeline 2026-12-07](https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/cf69aafbf1aae0c7888d4c4468809c7d122abd39/CHANGELOG.md#2026-12-07). Note that this involves breaking changes for roadworks GeoJSON/GeoParquet consumers (see [changelog](https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/cf69aafbf1aae0c7888d4c4468809c7d122abd39/CHANGELOG.md#2026-12-07) for details).
 
 ## 2026-12-01
 
