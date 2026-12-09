@@ -1,14 +1,14 @@
 <dataStore>
   <id>DataStoreInfoImpl--3b38816a:18a8b06ea7a:-7ff5</id>
   <name>gtfs-db</name>
-  <description>imported GTFS data</description>
+  <description>imported main GTFS data</description>
   <type>PostGIS</type>
   <enabled>true</enabled>
   <workspace>
     <id>WorkspaceInfoImpl--48f676ef:18997a59df5:-7ff6</id>
   </workspace>
   <connectionParameters>
-    <entry key="schema">geoserver</entry>
+    <entry key="schema">main_gtfs_geoserver</entry>
     <entry key="Evictor run periodicity">300</entry>
     <entry key="Max open prepared statements">50</entry>
     <entry key="encode functions">true</entry>
@@ -40,6 +40,6 @@
   </connectionParameters>
   <__default>false</__default>
   <dateCreated>2023-09-12 20:19:22.888 UTC</dateCreated>
-  <dateModified>2023-09-26 12:45:14.312 UTC</dateModified>
+  <dateModified>2026-12-09 16:00:00.000 UTC</dateModified>
   <disableOnConnFailure>false</disableOnConnFailure>
 </dataStore>
