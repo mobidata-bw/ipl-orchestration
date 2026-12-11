@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- ⚠️ Lamassu: remove `stella` feed
+
 ## 2026-12-08
 
 - ⚠️ Lamassu: remove `regiorad_stuttgart` feed
