@@ -469,8 +469,9 @@ lamassu:
       operatorName: Bolt
       codespace: BLT
       # Note: bolt feeds are accessed via proxy, using http instead of https
-      url: "http://mds.bolt.eu/gbfs/2/1352/gbfs"
+      url: "http://mds.bolt.eu/gbfs/3/1352/gbfs"
       language: en
+      version: 3.0
       authentication:
         scheme: OAUTH2_CLIENT_CREDENTIALS_GRANT
         properties:
@@ -482,8 +483,9 @@ lamassu:
       operatorName: Bolt
       codespace: BLT
       # Note: bolt feeds are accessed via proxy, using http instead of https
-      url: "http://mds.bolt.eu/gbfs/2/719/gbfs"
+      url: "http://mds.bolt.eu/gbfs/3/719/gbfs"
       language: en
+      version: 3.0
       authentication:
         scheme: OAUTH2_CLIENT_CREDENTIALS_GRANT
         properties:
@@ -495,8 +497,9 @@ lamassu:
       operatorName: Bolt
       codespace: BLT
       # Note: bolt feeds are accessed via proxy, using http instead of https
-      url: "http://mds.bolt.eu/gbfs/2/1321/gbfs"
+      url: "http://mds.bolt.eu/gbfs/3/1321/gbfs"
       language: en
+      version: 3.0
       authentication:
         scheme: OAUTH2_CLIENT_CREDENTIALS_GRANT
         properties:
