@@ -208,6 +208,12 @@ lamassu:
       codespace: CAS
       url: "https://app.car-ship.jetzt/gbfs/2.3/gbfs"
       language: de
+    - systemId: tws_ecarsharing
+      operatorId: TWS:Operator:tws_ecarsharing
+      operatorName: tws
+      codespace: TWS
+      url: "https://mds.evemo.io/22e2a061-5d38-4b09-ab4e-80221bbfc117/gbfs/2.3/gbfs.json"
+      language: en
     - systemId: callabike
       operatorId: CAB:Operator:callabike
       operatorName: Call-A-Bike
