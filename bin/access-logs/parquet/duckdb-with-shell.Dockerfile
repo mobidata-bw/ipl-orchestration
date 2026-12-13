@@ -8,7 +8,7 @@ RUN \
 	apt update && apt-get --no-install-recommends install -y \
 	curl ca-certificates
 # renovate: datasource=github-releases depName=duckdb/duckdb versioning=semver
-ARG DUCKDB_VERSION=2.0.0
+ARG DUCKDB_VERSION=2.0.1
 ENV DUCKDB_VERSION=$DUCKDB_VERSION
 RUN \
 	curl 'https://install.duckdb.org' -fsSL | bash \
