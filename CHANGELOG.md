@@ -6,15 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-15
+
 - [ParkAPI 0.55.0](https://github.com/ParkenDD/park-api-v3/blob/eab99acc9f71e86d32b37611758f6ea8fdae85af/CHANGELOG.md#0550)
   - more DATEX II converters and data sources via Mobilithek, new Konstanz disabled converter, Freiburg parking spot type, Esslingen adaptions
   - platform-independent coordinate rounding, Contipark mapping, dependency updates
 - [OCPDB 2.18.0](https://github.com/binary-butterfly/ocpdb/blob/08e6242c6842ea6a33959cda01b2a81e9fb1e770/CHANGELOG.md#2180)
   - `modified_since` filter for OCPI endpoints, Mobilithek 503 response mode, Mobilithek push targets via CLI
   - fix `modified` timestamps, tariff association performance improvements, fix database store order
-
-## 2026-12-15
-
 - Lamassu:
   - add `tws_ecarsharing` feed
   - ⚠️ remove `stella` feed
