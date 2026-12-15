@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-15
+
 - Lamassu:
   - add `tws_ecarsharing` feed
   - ⚠️ remove `stella` feed
