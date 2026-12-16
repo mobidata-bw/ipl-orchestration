@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-16
+
 - [OCPDB 2.18.1](https://github.com/binary-butterfly/ocpdb/blob/ece297ad83835417be3fbc387b5366e23873fd4c/CHANGELOG.md#2181)
   - fix per-minute prices in DATEX II: OCPI `TIME` and `PARKING_TIME` prices are per hour
 
