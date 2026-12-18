@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   2. Upgrade to the new `ipl-orchestration` release.
   3. Run a GTFS import via `make import-new-gtfs`.
   4. Start the (renamed) services again using `make docker-up-detached SERVICE='gtfs-db gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`.
+- ⚠️ [ipl dagster pipeline 2026-12-18](https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/1223ec3a2fbdb9f2a325535c065f0cbf6d07d524/CHANGELOG.md#2026-12-18)
 
 ## 2026-12-16
 
