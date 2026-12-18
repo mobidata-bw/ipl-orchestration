@@ -450,6 +450,7 @@ services:
       - IPL_GTFS_IMPORTER_EXTRA_HOST_HOSTNAME
       - IPL_GTFS_IMPORTER_EXTRA_HOST_IP
       - IPL_GTFS_IMPORTER_GTFSTIDY_BEFORE_IMPORT=${IPL_GTFS_IMPORTER_GTFSTIDY_BEFORE_IMPORT:?missing/empty}
+      - IPL_GTFS_API_COST_LIMIT=${IPL_GTFS_API_COST_LIMIT:?missing/empty}
       - IPL_GTFS_DB_POSTGREST_USER
       - IPL_GTFS_DB_POSTGREST_PASSWORD
       # Note: This assumes there is exactly one `gtfs-api` container.
