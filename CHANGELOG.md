@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+- `sftp`: upgrade [`atmoz/sftp`](https://hub.docker.com/r/atmoz/sftp) to the latest ([`alpine`](https://hub.docker.com/layers/atmoz/sftp/alpine/images/sha256-e21bd02629d12feae1f30d6d3791a7bd4c1d68d8ecbebeba5099d5f829da7278))
+
 ## 2026-12-21
 - ⚠️ Split environment/Docker Compose variable `$DOCKER_LOCAL_USER` into two variables `$DOCKER_LOCAL_USER_UID` and `$DOCKER_LOCAL_USER_GID`. If you are using `$DOCKER_LOCAL_USER` (e.g. in `.env.local`) you must adapt your config, otherwise you can ignore this change.
 - ⚠️ GeoServer
