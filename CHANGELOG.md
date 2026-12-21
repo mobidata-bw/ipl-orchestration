@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## 2026-12-21
 - ⚠️ Split environment/Docker Compose variable `$DOCKER_LOCAL_USER` into two variables `$DOCKER_LOCAL_USER_UID` and `$DOCKER_LOCAL_USER_GID`. If you are using `$DOCKER_LOCAL_USER` (e.g. in `.env.local`) you must adapt your config, otherwise you can ignore this change.
 - ⚠️ GeoServer
   - switch to the official Docker image by the GeoServer project
@@ -16,6 +17,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
       a. check out the release in Git
       b. run `make docker-up-detached SERVICE=geoserver`
   - move the directory for externally (as in: not by `ipl-orchestration` itself) provided datasets from `var/geoserver/datadir/data/ansible-files` to `var/geoserver/datasets`
+- Lamassu: Bump to [lamassu:2026-12-02T13-35-22](https://github.com/entur/lamassu/blob/9ab28504cf3925d0ae780ee83617bf15889a4b11/Changelog.md#130-under-development).
+- ⚠️ [ipl dagster pipeline 2026-12-21](https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/5eafc8783a2ed51b48b1696728631533475dbc21/CHANGELOG.md#2026-12-21), this includes i.e.
+  - [ipl dagster pipelin 2026-12-18]((https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/1223ec3a2fbdb9f2a325535c065f0cbf6d07d524/CHANGELOG.md#2026-12-18)) changes for the GTFS import, see below.
+  -  ⚠️ `ipl-db` table `roadworks` changed:
+    - new column `schedule`, an OSM Opening Hours string encoding recurring time windows of the roadworks per weekday. As a result, multiple roadworks which were split into individual shorter incidents before are now grouped.
+    - new data: short- and long-term roadworks of `Autobahngesellschaft mbH`. Note that these cover complete Germany, not only Baden-Wurttemberg
+    - new publication `datasets/traffic/roadworks/roadworks_and_events_bw.cifs.json`, which includes Autobahn roadworks and will eventually replace `datasets/traffic/roadworks/roadworks_cifs.json`
+
 
 ### GTFS import changes
 
@@ -26,7 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   2. Upgrade to the new `ipl-orchestration` release.
   3. Run a GTFS import via `make import-new-gtfs`.
   4. Start the (renamed) services again using `make docker-up-detached SERVICE='gtfs-db gtfs-api gtfs-api-docs pgbouncer dagster-pipeline geoserver'`.
-- ⚠️ [ipl dagster pipeline 2026-12-18](https://github.com/mobidata-bw/ipl-dagster-pipeline/blob/1223ec3a2fbdb9f2a325535c065f0cbf6d07d524/CHANGELOG.md#2026-12-18)
+
 
 ## 2026-12-16
 
