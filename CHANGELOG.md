@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 - `ingess`: upgrade [`traefik`](https://hub.docker.com/_/traefik) to [`v3.8.3`](https://hub.docker.com/layers/library/traefik/v3.8.3/images/sha256-dcd30d229a11fabc2294845349b5a5b12b9d7a7a7fba5fde72c799394e1de56d) ([`v3.8.3` changelog](https://github.com/traefik/traefik/blob/v3.8.3/CHANGELOG.md))
+- `gtfs-api-docs`: upgrade to a [temporary custom image](https://github.com/orgs/mobidata-bw/packages/container/elements-cli/1815573486?tag=702c01e) of [`skriptfabrik/elements-cli`](https://github.com/skriptfabrik/elements-cli) – This upgrade fixes [CVE-2026-143945)](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) in Node.js!
 - `sftp`: upgrade [`atmoz/sftp`](https://hub.docker.com/r/atmoz/sftp) to the latest ([`alpine`](https://hub.docker.com/layers/atmoz/sftp/alpine/images/sha256-e21bd02629d12feae1f30d6d3791a7bd4c1d68d8ecbebeba5099d5f829da7278))
 
 ## 2026-12-21
